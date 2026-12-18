@@ -82,6 +82,18 @@ jobs:
       - name: Run application tests
         run: python -m unittest discover -s tests -v
 
+      - name: Clear Buildozer cache and prepare python-for-android
+        env:
+          P4A_COMMIT: 2ebea90d9d7e965ef0754466abd185a41ab298aa
+        run: |
+          rm -rf .buildozer
+          p4a_dir=".buildozer/android/platform/python-for-android"
+          mkdir -p "$(dirname "$p4a_dir")"
+          git clone https://github.com/kivy/python-for-android.git "$p4a_dir"
+          git -C "$p4a_dir" checkout --detach "$P4A_COMMIT"
+          git -C "$p4a_dir" apply --check "$GITHUB_WORKSPACE/.github/patches/p4a-hostpython.patch"
+          git -C "$p4a_dir" apply "$GITHUB_WORKSPACE/.github/patches/p4a-hostpython.patch"
+
       - name: Build APK
         run: buildozer android debug
 

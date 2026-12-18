@@ -1,0 +1,42 @@
+diff --git a/pythonforandroid/recipe.py b/pythonforandroid/recipe.py
+index 0ebe005d..0d4c8c46 100644
+--- a/pythonforandroid/recipe.py
++++ b/pythonforandroid/recipe.py
+@@ -999,7 +999,8 @@ class PythonRecipe(Recipe):
+ 
+     def get_hostrecipe_env(self, arch):
+         env = environ.copy()
+-        env['PYTHONPATH'] = self.hostpython_site_dir
++        env['PYTHONPATH'] = ''
++        env['HOME'] = '/tmp'
+         return env
+ 
+     @property
+@@ -1213,9 +1214,6 @@ class PyProjectRecipe(PythonRecipe):
+     call_hostpython_via_targetpython = False
+ 
+     def get_recipe_env(self, arch, **kwargs):
+-        # Custom hostpython
+-        self.ctx.python_recipe.python_exe = join(
+-            self.ctx.python_recipe.get_build_dir(arch), "android-build", "python3")
+         env = super().get_recipe_env(arch, **kwargs)
+         build_dir = self.get_build_dir(arch)
+         ensure_dir(build_dir)
+@@ -1273,8 +1271,6 @@ class PyProjectRecipe(PythonRecipe):
+         # make build dir separately
+         sub_build_dir = join(build_dir, "p4a_android_build")
+         ensure_dir(sub_build_dir)
+-        # copy hostpython to built python to ensure correct selection of libs and includes
+-        shprint(sh.cp, self.real_hostpython_location, self.ctx.python_recipe.python_exe)
+ 
+         build_args = [
+             "-m",
+@@ -1287,7 +1283,7 @@ class PyProjectRecipe(PythonRecipe):
+         built_wheels = []
+         with current_directory(build_dir):
+             shprint(
+-                sh.Command(self.ctx.python_recipe.python_exe), *build_args, _env=env
++                sh.Command(self.real_hostpython_location), *build_args, _env=env
+             )
+             built_wheels = [realpath(whl) for whl in glob.glob("dist/*.whl")]
+         self.install_wheel(arch, built_wheels)
