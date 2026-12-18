@@ -18,6 +18,8 @@ android.archs = arm64-v8a
 android.sdk_path = /usr/local/lib/android/sdk
 android.accept_sdk_license = True
 android.skip_update = True
+p4a.branch = develop
+p4a.commit = 2ebea90d9d7e965ef0754466abd185a41ab298aa
 
 [buildozer]
 log_level = 2
