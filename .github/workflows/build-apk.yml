@@ -65,6 +65,7 @@ jobs:
             build-essential \
             cmake \
             libffi-dev \
+            libltdl-dev \
             libncurses-dev \
             libssl-dev \
             libtool \
