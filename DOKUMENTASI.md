@@ -1,43 +1,30 @@
-# Dokumentasi UAS
+# Dokumentasi Aplikasi Mobile UAS Algoritma
 
-## 1. Analisis dan Perancangan
+## Teknologi
 
-### A. Analisis masalah
+- Python untuk logika perhitungan.
+- Kivy untuk antarmuka layar sentuh.
+- Buildozer dan python-for-android untuk menghasilkan APK Android.
 
-Program menampilkan menu utama dan menyediakan dua fitur:
+## Analisis dan perancangan
 
-1. Menganalisis matriks berukuran 1 sampai 5 baris dan kolom.
-2. Menambah item belanja, menampilkan daftar, dan memproses pembayaran kasir.
+Aplikasi menyediakan dua fitur melalui menu utama:
 
-### B. Struktur data
+1. **Analisis matriks:** pengguna memilih jumlah baris dan kolom (1-5), mengisi nilai, lalu aplikasi menampilkan matriks, total, rata-rata, nilai maksimum, dan nilai minimum.
+2. **Sistem kasir:** pengguna menambahkan nama, harga, dan jumlah barang. Aplikasi menampilkan total belanja, memeriksa pembayaran, dan menghitung kembalian.
 
-- **Matriks:** list dua dimensi, misalnya `matrix[row][column]`.
-- **Daftar belanja:** list berisi dictionary untuk menyimpan nama, harga, dan jumlah item.
-- **Kontrol:** percabangan `if/elif`, perulangan `while` dan `for`.
+Logika yang dapat diuji terpisah dari antarmuka berada di `app_logic.py`; antarmuka Kivy berada di `mobile_ui.py`. `main.py` menjadi titik masuk aplikasi Buildozer.
 
-### C. Alur input dan output
+## Membuat APK
 
-1. Program menampilkan identitas mahasiswa.
-2. Pengguna memilih fitur dari menu utama.
-3. Input divalidasi agar angka dan rentang sesuai.
-4. Hasil perhitungan atau struk ditampilkan ke terminal.
-5. Pengguna dapat kembali ke menu utama.
+Ikuti bagian **Persiapan membuat APK** dan **Membuat dan memasang APK** di `README.md`. Build pertama membutuhkan internet untuk mengunduh Android SDK/NDK dan memerlukan persetujuan lisensinya. Buildozer menghasilkan APK debug di direktori `bin/`.
 
-## 2. Skenario Pengujian
+## Pengujian
 
-| Skenario | Input | Hasil yang diharapkan |
-|---|---|---|
-| Matriks normal | 2 baris, 2 kolom, nilai 10, 20, 30, 40 | Total 100, rata-rata 25, maksimum 40 |
-| Baris di luar rentang | 0 atau 6 | Ditolak dan diminta input ulang |
-| Input matriks huruf | `abc` | Ditolak dengan pesan kesalahan |
-| Kasir normal | Buku, Rp15.000, qty 2 | Subtotal Rp30.000 |
-| Daftar belanja kosong | Pilih tampilkan | Pesan daftar kosong |
-| Pembayaran kurang | Rp20.000 untuk total Rp30.000 | Kekurangan ditampilkan |
-| Pembayaran cukup | Rp50.000 untuk total Rp30.000 | Kembalian Rp20.000 |
+Jalankan pengujian logika dengan:
 
-## 3. Evaluasi
+```bash
+python3 -m unittest discover -s tests -v
+```
 
-- Aplikasi berjalan sepenuhnya di terminal dan menangani kesalahan input umum.
-- Kasir menyimpan data sementara selama program berjalan.
-- Kekurangan utama adalah data tidak tersimpan ke database atau file.
-- Pengembangan lanjutan: menyimpan transaksi ke CSV/SQLite, menghapus atau mengubah item, dan menambahkan login kasir.
+Uji APK pada perangkat Android untuk memeriksa tata letak, input, dan navigasi layar.
