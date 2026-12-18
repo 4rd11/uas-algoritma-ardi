@@ -1,0 +1,22 @@
+[app]
+
+title = UAS Algoritma
+package.name = uasalgoritma
+package.domain = id.ardi
+source.dir = .
+source.include_exts = py,kv,png,jpg,atlas
+source.exclude_dirs = .git,.venv,.buildozer,bin,__pycache__,tests
+version = 1.0.0
+requirements = python3,kivy==2.3.1
+orientation = portrait
+fullscreen = 0
+
+android.api = 35
+android.minapi = 23
+android.ndk = 25b
+android.archs = arm64-v8a
+android.accept_sdk_license = True
+
+[buildozer]
+log_level = 2
+warn_on_root = 1
